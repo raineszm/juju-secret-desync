@@ -1,0 +1,29 @@
+# This file configures Charmcraft.
+# See https://documentation.ubuntu.com/charmcraft/stable/reference/files/charmcraft-yaml-file/
+type: charm
+name: its-a-secret
+title: It's a secret
+summary: It's a secret
+description: |
+  Really. Don't ask.
+
+  I won't tell you.
+
+base: ubuntu@22.04
+platforms:
+  amd64:
+  arm64:
+
+parts:
+  charm:
+    plugin: uv
+    source: .
+    build-snaps:
+      - astral-uv
+
+config:
+  options:
+    bool:
+      description: "Just here to trigger config changed"
+      type: boolean
+      default: false

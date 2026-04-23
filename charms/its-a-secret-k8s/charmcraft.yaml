@@ -1,0 +1,35 @@
+# This file configures Charmcraft.
+# See https://documentation.ubuntu.com/charmcraft/stable/reference/files/charmcraft-yaml-file/
+type: charm
+name: its-a-secret-k8s
+title: It's a k8s secret
+summary: It's a secret
+description: |
+  Really. Don't ask.
+
+  I won't tell you.
+
+# Documentation:
+# https://documentation.ubuntu.com/charmcraft/stable/howto/build-guides/select-platforms/
+base: ubuntu@24.04
+platforms:
+  amd64:
+  arm64:
+
+assumes:
+  - juju >= 3.6
+  - k8s-api
+
+parts:
+  charm:
+    plugin: uv
+    source: .
+    build-snaps:
+      - astral-uv
+
+config:
+  options:
+    bool:
+      description: "Just here to trigger config changed"
+      type: boolean
+      default: false
